@@ -1,0 +1,1 @@
+f=require('fs');({MAKEFUN_INPUT_DIR:i,MAKEFUN_OUTPUT_DIR:o}=process.env);n=f.readdirSync(i)[0];try{f.mkdirSync(o)}catch{}f.writeFileSync(o+'/'+n.slice(0,-2)+'out',(f.readFileSync(i+'/'+n)+'').replace(/.*\n/,'').replace(/(.)\1*/g,m=>m.length+m[0]))
